@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="762" height="500" viewBox="0 0 762 500" role="img" aria-labelledby="title desc">
+  <title id="title">IQL 一次更新的数据流</title>
+  <desc id="desc">固定数据的动作由目标 Q 打分。先计算优势并以 expectile 更新 V，再用新 V 更新 Q，用旧优势加权模仿数据动作更新 Actor，最后软更新目标 Q。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0L8 4.5L0 9z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #172554; }
+    .node-title { font-size: 15px; font-weight: bold; }
+    .node-body { font-size: 12.5px; fill: #334155; }
+    .edge-label { font-size: 12px; fill: #475569; text-anchor: start; }
+  </style>
+  <rect width="762" height="500" rx="9" fill="#fff"/>
+  <g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M370 66 V92"/>
+    <path d="M370 147 V176"/>
+    <path d="M485 243 V256 H560 V271"/>
+    <path d="M255 243 V271 H180 V357"/>
+    <path d="M560 330 V386 H338" stroke-dasharray="4 3"/>
+    <path d="M180 416 V457 H402" stroke-dasharray="4 3"/>
+  </g>
+  <text x="111" y="316" class="edge-label">缓存的 A</text>
+  <text x="505" y="252" class="edge-label">新 V</text>
+  <text x="412" y="378" class="edge-label">执行顺序</text>
+    <rect x="205" y="16" width="330" height="50" rx="8" fill="#eef2ff" stroke="#818cf8"/>
+    <text x="370" y="38" class="node-title">固定离线数据集</text>
+    <text x="370" y="57" class="node-body">抽取 (s, a, r, s′, terminated)</text>
+    <rect x="205" y="95" width="330" height="52" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="370" y="118" class="node-title">双目标 Q 给数据动作打分</text>
+    <text x="370" y="137" class="node-body">取较小值，停止梯度</text>
+    <rect x="205" y="179" width="330" height="64" rx="8" fill="#eff6ff" stroke="#60a5fa"/>
+    <text x="370" y="208" class="node-title">① 用 Expectile Regression 更新 V</text>
+    <text x="370" y="227" class="node-body">保留更新前算出的优势 A</text>
+    <rect x="405" y="274" width="310" height="56" rx="8" fill="#f0fdf4" stroke="#4ade80"/>
+    <text x="560" y="299" class="node-title">② 用更新后的 V(s′) 算 TD Target</text>
+    <text x="560" y="318" class="node-body">目标停止梯度，双在线 Q 做 MSE</text>
+    <rect x="25" y="360" width="310" height="56" rx="8" fill="#fff7ed" stroke="#fb923c"/>
+    <text x="180" y="385" class="node-title">③ 用保存的 A 做加权 BC</text>
+    <text x="180" y="404" class="node-body">停止优势梯度，只更新 Actor</text>
+    <rect x="405" y="434" width="310" height="48" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="560" y="455" class="node-title">最后软更新双目标 Q</text>
+    <text x="560" y="474" class="node-body">供下一次迭代使用</text>
+</svg>
