@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="218" viewBox="0 0 772 218" role="img" aria-labelledby="title desc">
+  <title id="title">AWAC 一次更新的数据流</title>
+  <desc id="desc">从回放抽样，更新双 Q，为每个回放状态采样动作估计基线，计算优势和指数权重，更新 Actor，最后软更新目标 Critic。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #0f172a; text-anchor: middle; }
+    .label { font-size: 14px; font-weight: bold; }
+    .detail { font-size: 11.5px; fill: #334155; }
+  </style>
+  <rect width="772" height="218" rx="8" fill="#fff"/>
+  <g stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M184 58H204"/><path d="M372 58H392"/><path d="M560 58H580"/>
+    <path d="M666 86V128"/>
+    <path d="M584 160H564"/><path d="M396 160H376"/><path d="M208 160H188"/>
+  </g>
+  <rect x="20" y="30" width="164" height="56" rx="7" fill="#eef2ff" stroke="#94a3b8"/>
+  <text x="102" y="52" class="label">Replay Buffer</text>
+  <text x="102" y="71" class="detail">抽取历史与在线转移</text>
+  <rect x="208" y="30" width="164" height="56" rx="7" fill="#eef2ff" stroke="#94a3b8"/>
+  <text x="290" y="52" class="label">双 Q Critic 更新</text>
+  <text x="290" y="71" class="detail">用单步 TD 目标做回归</text>
+  <rect x="396" y="30" width="164" height="56" rx="7" fill="#ecfeff" stroke="#94a3b8"/>
+  <text x="478" y="52" class="label">当前 Actor 采样 K 次</text>
+  <text x="478" y="71" class="detail">对每个回放状态采动作</text>
+  <rect x="584" y="30" width="164" height="56" rx="7" fill="#ecfeff" stroke="#94a3b8"/>
+  <text x="666" y="52" class="label">估计当前策略的 V</text>
+  <text x="666" y="71" class="detail">对同一状态的 K 个 Q 求均值</text>
+  <rect x="584" y="132" width="164" height="56" rx="7" fill="#ecfeff" stroke="#94a3b8"/>
+  <text x="666" y="154" class="label">计算数据动作优势</text>
+  <text x="666" y="173" class="detail">数据动作的 Q 减去基线</text>
+  <rect x="396" y="132" width="164" height="56" rx="7" fill="#fef3c7" stroke="#94a3b8"/>
+  <text x="478" y="154" class="label">优势转成指数权重</text>
+  <text x="478" y="173" class="detail">裁剪指数输入，再取 exp</text>
+  <rect x="208" y="132" width="164" height="56" rx="7" fill="#fef3c7" stroke="#94a3b8"/>
+  <text x="290" y="154" class="label">更新 Actor</text>
+  <text x="290" y="173" class="detail">对实际动作做加权 BC</text>
+  <rect x="20" y="132" width="164" height="56" rx="7" fill="#eef2ff" stroke="#94a3b8"/>
+  <text x="102" y="154" class="label">软更新目标 Critic</text>
+  <text x="102" y="173" class="detail">在线双 Q → 双目标 Q</text>
+</svg>
