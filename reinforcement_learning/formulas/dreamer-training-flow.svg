@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="322" viewBox="0 0 780 322" role="img" aria-labelledby="title">
+<title id="title">Dreamer 的真实观测与潜空间想象</title>
+<style>
+text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172554; }
+.title {font-weight:bold; font-size:19px} .label {font-weight:bold; font-size:14px}
+.note {font-size:12px; fill:#475569} .boxtext {text-anchor:middle}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs>
+<rect width="780" height="322" rx="10" fill="#fff"/>
+<rect x="18" y="14" width="744" height="134" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="18" y="164" width="744" height="143" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="36" y="42" class="title">真实轨迹上训练 RSSM</text>
+<text x="36" y="193" class="title">潜空间想象中训练 Actor 和 Critic</text>
+<g fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)">
+<path d="M254 88H270"/><path d="M501 88H517"/><path d="M633 116V153H26V238H32" stroke-dasharray="5 4"/>
+<path d="M254 238H270"/><path d="M501 238H517"/>
+</g>
+<rect x="34" y="60" width="220" height="56" rx="7" fill="#fff" stroke="#cbd5e1"/>
+<text x="144" y="85" class="label boxtext">过去的 h、z + 动作</text>
+<text x="144" y="104" class="note boxtext">GRU 更新记忆，prior 预测 z</text>
+<rect x="273" y="60" width="228" height="56" rx="7" fill="#fff" stroke="#cbd5e1"/>
+<text x="387" y="85" class="label boxtext">新观测 → Encoder</text>
+<text x="387" y="104" class="note boxtext">posterior 用观测修正 z</text>
+<rect x="520" y="60" width="222" height="56" rx="7" fill="#fff" stroke="#cbd5e1"/>
+<text x="631" y="85" class="label boxtext">后验状态 [h, z]</text>
+<text x="631" y="104" class="note boxtext">重建观测、预测奖励、对齐 KL</text>
+<rect x="34" y="210" width="220" height="56" rx="7" fill="#fff" stroke="#93c5fd"/>
+<text x="144" y="235" class="label boxtext">从真实后验状态出发</text>
+<text x="144" y="254" class="note boxtext">Actor 每步采一个动作</text>
+<rect x="273" y="210" width="228" height="56" rx="7" fill="#fff" stroke="#93c5fd"/>
+<text x="387" y="235" class="label boxtext">GRU + prior 推演 H 步</text>
+<text x="387" y="254" class="note boxtext">奖励头给分，Critic 估未来</text>
+<rect x="520" y="210" width="222" height="56" rx="7" fill="#fff" stroke="#93c5fd"/>
+<text x="631" y="235" class="label boxtext">λ-return</text>
+<text x="631" y="254" class="note boxtext">给 Critic 目标，也给 Actor 优势</text>
+<text x="36" y="289" class="note">想象步使用 prior。真实交互每收到一帧新观测，就更新 posterior 后再由 Actor 选动作。</text>
+</svg>

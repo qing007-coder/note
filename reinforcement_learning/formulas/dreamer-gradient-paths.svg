@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="231" viewBox="0 0 780 231" role="img" aria-labelledby="title">
+<title id="title">教学版 Dreamer 的 RSSM 损失与梯度路径</title>
+<style>
+text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill:#172554; }
+.title {font-weight:bold; font-size:19px} .label {font-weight:bold; font-size:14px}
+.note {font-size:12px; fill:#475569} .boxtext {text-anchor:middle}
+</style>
+<rect width="780" height="231" rx="10" fill="#fff"/>
+<text x="22" y="30" class="title">哪项损失训练哪些模块？</text>
+<rect x="20" y="48" width="740" height="34" rx="6" fill="#e0ebff"/>
+<text x="32" y="70" class="label ">损失项</text>
+<text x="214" y="70" class="label boxtext">Encoder</text>
+<text x="312" y="70" class="label boxtext">Posterior</text>
+<text x="411" y="70" class="label boxtext">Prior</text>
+<text x="501" y="70" class="label boxtext">观测头</text>
+<text x="590" y="70" class="label boxtext">奖励头</text>
+<text x="687" y="70" class="label boxtext">GRU</text>
+<rect x="20" y="85" width="740" height="30" rx="4" fill="#f4f7fb"/>
+<text x="32" y="105" class="label">观测重建</text>
+<text x="214" y="105" class="note boxtext">经 z</text>
+<text x="312" y="105" class="note boxtext">经 z</text>
+<text x="411" y="105" class="note boxtext">—</text>
+<text x="501" y="105" class="note boxtext">直接</text>
+<text x="590" y="105" class="note boxtext">—</text>
+<text x="687" y="105" class="note boxtext">经 h 和序列</text>
+<rect x="20" y="118" width="740" height="30" rx="4" fill="#ffffff"/>
+<text x="32" y="138" class="label">奖励预测</text>
+<text x="214" y="138" class="note boxtext">经 z</text>
+<text x="312" y="138" class="note boxtext">经 z</text>
+<text x="411" y="138" class="note boxtext">—</text>
+<text x="501" y="138" class="note boxtext">—</text>
+<text x="590" y="138" class="note boxtext">直接</text>
+<text x="687" y="138" class="note boxtext">经 h 和序列</text>
+<rect x="20" y="151" width="740" height="30" rx="4" fill="#f4f7fb"/>
+<text x="32" y="171" class="label">KL（高于阈值）</text>
+<text x="214" y="171" class="note boxtext">经 posterior</text>
+<text x="312" y="171" class="note boxtext">直接</text>
+<text x="411" y="171" class="note boxtext">直接</text>
+<text x="501" y="171" class="note boxtext">—</text>
+<text x="590" y="171" class="note boxtext">—</text>
+<text x="687" y="171" class="note boxtext">经 h 和序列</text>
+<text x="22" y="203" class="note">“—”表示此损失没有梯度路径。“经序列”包括通过较早的潜状态和 GRU 递推。</text>
+<text x="22" y="220" class="note">KL 低于 0.5 时，该项梯度为零。后验 z 用 rsample() 保留梯度。</text>
+</svg>
